@@ -281,6 +281,32 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 1rem;
 }
 
+/* === Prose lists ===
+   Tailwind's preflight sets `ol, ul { list-style: none; padding: 0; margin: 0 }`,
+   so Markdown lists in articles and theorem/proof boxes lost their numbers and
+   bullets. Restore them for the bare <ul>/<ol> that MDX emits. `:not([class])`
+   leaves utility-styled lists in viz components alone, and `@layer base` keeps
+   these rules below Tailwind utilities (preflight is also in the base layer;
+   these selectors are more specific, so they win there). */
+@layer base {
+  .topic-content :is(ul, ol):not([class]) {
+    padding-left: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .topic-content ul:not([class]) { list-style: disc; }
+  .topic-content ol:not([class]) { list-style: decimal; }
+  .topic-content :is(ul, ol):not([class]) ul:not([class]) { list-style: circle; }
+
+  .topic-content li > :is(ul, ol):not([class]) {
+    margin: 0.35rem 0;
+  }
+
+  .topic-content :is(ul, ol):not([class]) > li + li {
+    margin-top: 0.35rem;
+  }
+}
+
 .topic-content code {
   font-family: var(--font-mono);
   font-size: 0.875em;
