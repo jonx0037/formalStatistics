@@ -43,3 +43,15 @@ coverage/
 # Misc
 *.tsbuildinfo
 .astro/
+
+# Notebook working files: publish each topic's .ipynb (and a verified requirements.txt),
+# never backups, generated figures/data, run logs, caches or virtual environments
+notebooks/**/*.bak*
+notebooks/**/*.log
+notebooks/**/*.pkl
+notebooks/**/public/
+notebooks/**/images/
+notebooks/**/data/
+notebooks/**/__pycache__/
+notebooks/**/.ipynb_checkpoints/
+notebooks/**/.venv/
